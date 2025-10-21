@@ -1,0 +1,41 @@
+ID: employee-capm-app
+_schema-version: 3.3
+version: 1.0.0
+description: CAP + Fiori Elements Employee App
+
+modules:
+  # CAP backend module
+  - name: employee-capm-cap
+    type: nodejs
+    path: .
+    build-parameters:
+      builder: npm
+      build-result: dist
+    requires:
+      - name: employee-hana
+        group: hana
+      - name: employee-xsuaa
+        group: xsuaa
+
+  # Fiori frontend module
+  - name: employeeappui
+    type: html5
+    path: app/employeeappui
+    build-parameters:
+      builder: npm
+      build-result: dist
+    requires:
+      - name: employee-capm-cap
+
+resources:
+  # HANA database service
+  - name: employee-hana
+    type: com.sap.xs.hdi-container
+    parameters:
+      service-name: employee-hana
+
+  # XSUAA service for authentication
+  - name: employee-xsuaa
+    type: com.sap.xs.uaa
+    parameters:
+      service-name: employee-xsuaa
